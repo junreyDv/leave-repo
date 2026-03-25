@@ -32,7 +32,7 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('/dashboard', [LeaveRequestController::class, 'adminDashboard'])->name('admin.dashboard');
+        Route::get('/dashboard', [LeaveRequestController::class, 'adminDashboard'])->name('dashboard'); // ← 'dashboard' lang, hindi 'admin.dashboard'
         Route::get('/leave/{leaveRequest}', [LeaveRequestController::class, 'show'])->name('leave.show');
         Route::patch('/leave/{leaveRequest}/status', [LeaveRequestController::class, 'updateStatus'])->name('leave.updateStatus');
         Route::delete('/leave/{leaveRequest}', [LeaveRequestController::class, 'destroy'])->name('leave.destroy');

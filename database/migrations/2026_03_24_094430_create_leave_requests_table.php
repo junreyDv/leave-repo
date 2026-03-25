@@ -16,11 +16,11 @@ return new class extends Migration
 $table->foreignId('user_id')->constrained()->onDelete('cascade'); // ← dagdag
 $table->string('employee_name');
 $table->string('employee_email');
-$table->enum('leave_type', ['Sick Leave', 'Vacation Leave', 'Emergency Leave']);
+$table->string('leave_type');
 $table->date('start_date');
 $table->date('end_date');
 $table->text('reason');
-$table->enum('status', ['Pending', 'Approved', 'Rejected'])->default('Pending');
+$table->string('status')->default('Pending');
 $table->timestamps();
         });
     }
